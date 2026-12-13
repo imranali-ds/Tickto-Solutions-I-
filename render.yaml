@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tickto-affinity-portal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run_portal.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: NOSQL_BACKEND
+        value: mongodb
+      - key: MONGO_DB
+        value: tickto_affinity
+      - key: MONGO_URI
+        sync: false   # paste your MongoDB Atlas connection string in the Render dashboard
